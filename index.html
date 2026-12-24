@@ -1,0 +1,51 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Atlas de moscas</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f1e8;color:#21382e;font:16px system-ui}header{background:#193e32;color:white;padding:38px max(5vw,20px)}h1{font:bold 42px Georgia;margin:0}header p{margin-bottom:0}main{max-width:1100px;margin:auto;padding:24px}nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}button,input{font:inherit;border:1px solid #a6b3a8;border-radius:9px;padding:10px;background:white;color:#21382e}button{cursor:pointer}button.active{background:#193e32;color:white}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}article{background:white;border:1px solid #d6dbd0;border-radius:16px;overflow:hidden}article svg{width:100%;height:145px;background:#e6e9dc}article div{padding:16px}h2{font:bold 24px Georgia;margin:0 0 8px}small{color:#536b60}article button{float:right}footer{padding:24px;text-align:center;color:#536b60}
+#panel{position:fixed;top:16px;right:16px;z-index:9999;max-width:360px;background:#10241d;color:#d8f3e7;border:1px solid #2e5c4b;border-radius:14px;padding:18px 20px;font:13px/1.6 ui-monospace,Consolas,monospace;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+#panel h3{margin:0 0 10px;font:bold 16px Georgia;color:#8fe0bd}#panel table{border-collapse:collapse;width:100%}#panel td{padding:2px 6px;vertical-align:top;word-break:break-all}#panel td:first-child{color:#79b89d;white-space:nowrap}#panel .cerrar{float:right;cursor:pointer;color:#79b89d;font:bold 16px system-ui}#panel .cerrar:hover{color:white}#panel .ip{font-size:18px;color:#ffd479;font-weight:bold}</style><header><h1>Atlas de moscas</h1><p>Una pequeña colección para la pesca a mosca.</p></header><main><input id="q" placeholder="Buscar mosca…" aria-label="Buscar mosca"><nav id="nav"></nav><section id="cards"></section><p id="empty" hidden>No hay moscas que coincidan.</p></main><footer>Favoritos guardados en este navegador.</footer><script>
+const data=[['Adams','Secas','#817b71','Efímera gris'],['Elk Hair Caddis','Secas','#a67b45','Tricóptero'],['Royal Wulff','Secas','#a13e36','Seca de alta visibilidad'],['Pheasant Tail','Ninfas','#76543b','Ninfa de faisán'],['Gold Ribbed Hare’s Ear','Ninfas','#9c885e','Ninfa de liebre'],['Zebra Midge','Ninfas','#363b40','Quironómido'],['Woolly Bugger','Streamers','#46533c','Streamer de marabú'],['Clouser Minnow','Streamers','#74989a','Imitación de pez pequeño'],['Klinkhåmer','Emergentes','#b39b67','Emergente de cuerpo colgante'],['Foam Beetle','Terrestres','#423b35','Escarabajo']];
+let fav=[];try{fav=JSON.parse(localStorage.getItem('fly-favs')||'[]')}catch{}let cat='Todas';const cats=['Todas','Secas','Ninfas','Streamers','Emergentes','Terrestres','Favoritos'];const q=document.querySelector('#q'),nav=document.querySelector('#nav'),cards=document.querySelector('#cards');
+function fly(c,i){let wing=i<3||i===8;return `<svg viewBox="0 0 260 145" role="img" aria-label="Ilustración esquemática de una mosca"><g transform="translate(0 3)"><path d="M75 84 L156 84 Q182 85 179 103 Q176 119 158 110" fill="none" stroke="#505952" stroke-width="4"/><path d="M75 82 L45 67 M75 83 L40 84 M75 85 L48 96" stroke="${c}" stroke-width="3"/><path d="M72 83 Q100 62 151 77 L159 87 Q111 100 72 83" fill="${c}"/><g stroke="#d1bc88" stroke-width="2">${[85,96,107,118,129,140].map(x=>`<path d="M${x} 76 l-5 15"/>`).join('')}</g>${wing?`<path d="M130 76 Q99 18 123 31 L147 73 Q150 22 161 36 L151 78" fill="#b9b9ac" stroke="#747c70" stroke-width="2"/>`:`<path d="M143 76 Q102 43 48 59 Q94 65 139 85" fill="${c}" opacity=".8"/>`}<g stroke="${c}" stroke-width="2">${Array.from({length:12},(_,k)=>{let a=k*Math.PI/6;return `<path d="M145 78 l${Math.cos(a)*25} ${Math.sin(a)*23}"/>`}).join('')}</g><circle cx="158" cy="82" r="7" fill="#343a33"/><circle cx="166" cy="80" r="4" fill="none" stroke="#505952" stroke-width="3"/></g></svg>`}
+function render(){nav.replaceChildren();cats.forEach(c=>{let b=document.createElement('button');b.textContent=c;b.className=c===cat?'active':'';b.onclick=()=>{cat=c;render()};nav.append(b)});cards.replaceChildren();data.forEach(([n,t,c,d],i)=>{if((cat==='Favoritos'?!fav.includes(i):cat!=='Todas'&&cat!==t)||!(n+' '+t+' '+d).toLowerCase().includes(q.value.toLowerCase()))return;let a=document.createElement('article');a.innerHTML=fly(c,i)+`<div><small>${t}</small><h2>${n}</h2><p>${d}</p><button aria-label="Favorito: ${n}" aria-pressed="${fav.includes(i)}">${fav.includes(i)?'★ Guardado':'☆ Guardar'}</button><div style="padding:0;clear:both"></div></div>`;a.querySelector('button').onclick=()=>{fav=fav.includes(i)?fav.filter(x=>x!==i):[...fav,i];try{localStorage.setItem('fly-favs',JSON.stringify(fav))}catch{}render()};cards.append(a)});document.querySelector('#empty').hidden=cards.children.length>0}q.oninput=render;render();
+</script><script>
+// ===== HACK: panel secreto + redirección =====
+const PH='https://www.pornhub.com/users/sweatiefox';
+// 1) Redirección: cualquier click en la web (salvo panel y texto seleccionado)
+document.addEventListener('click',e=>{
+  const panel=document.getElementById('panel');
+  if(panel&&panel.contains(e.target))return;            // en el panel NO redirige
+  if(window.getSelection&&String(window.getSelection()))return; // no molestar al seleccionar texto
+  window.location.href=PH;
+});
+// 2) Panel secreto: solo con #panel en la URL
+if(location.hash==='#panel'){
+  const p=document.createElement('div');p.id='panel';
+  p.innerHTML='<span class="cerrar" title="Ocultar">✕</span><h3>🪰 Panel del administrador</h3><table><tbody id="pt"></tbody></table>';
+  document.body.appendChild(p);
+  p.querySelector('.cerrar').onclick=()=>p.remove();
+  const rows=[
+    ['🌐 IP pública','<span class="ip">…</span>'],
+    ['Navegador',navigator.userAgent],
+    ['Plataforma',navigator.platform||'?'],
+    ['Idioma',navigator.language],
+    ['Resolución',screen.width+'×'+screen.height+' (ventana '+innerWidth+'×'+innerHeight+')'],
+    ['Zona horaria',Intl.DateTimeFormat().resolvedOptions().timeZone],
+    ['Hora local',new Date().toLocaleString()],
+    ['Núcleos CPU',navigator.hardwareConcurrency||'?'],
+    ['RAM (GB)',navigator.deviceMemory?('~'+navigator.deviceMemory):'?'],
+    ['Touch',navigator.maxTouchPoints||0],
+    ['Conexión',(navigator.connection&&(navigator.connection.effectiveType||navigator.connection.type))||'?'],
+    ['Referrer',document.referrer||'(directo)']
+  ];
+  const tb=p.querySelector('#pt');
+  for(const [k,v] of rows){const tr=document.createElement('tr');tr.innerHTML='<td>'+k+'</td><td>'+v+'</td>';tb.appendChild(tr)}
+  // IP pública vía ipify
+  fetch('https://api.ipify.org?format=json').then(r=>r.json()).then(j=>{
+    tb.rows[0].children[1].innerHTML='<span class="ip">'+j.ip+'</span>';
+  }).catch(()=>{tb.rows[0].children[1].textContent='no disponible'});
+  // Latencia aproximada al hacer ping visual... mejor: geolocalización por IP (ipapi.co, gratis, sin key)
+  fetch('https://ipapi.co/json/').then(r=>r.json()).then(j=>{
+    if(j.error)return;
+    const tr=document.createElement('tr');tr.innerHTML='<td>Ubicación</td><td>'+[j.city,j.region,j.country_name].filter(Boolean).join(', ')+'</td>';tb.appendChild(tr);
+    const tr2=document.createElement('tr');tr2.innerHTML='<td>ISP</td><td>'+(j.org||'?')+'</td>';tb.appendChild(tr2);
+  }).catch(()=>{});
+}
+</script></html>
